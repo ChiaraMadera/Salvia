@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Salvia.Api/Salvia.Api.csproj" />
+    <Project Path="src/Salvia.Application/Salvia.Application.csproj" />
+    <Project Path="src/Salvia.Domain/Salvia.Domain.csproj" />
+    <Project Path="src/Salvia.Infrastructure/Salvia.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Salvia.Api.IntegrationTests/Salvia.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Salvia.Application.UnitTests/Salvia.Application.UnitTests.csproj" />
+    <Project Path="tests/Salvia.Domain.UnitTests/Salvia.Domain.UnitTests.csproj" />
+  </Folder>
+</Solution>
