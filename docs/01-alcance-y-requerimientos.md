@@ -1,6 +1,6 @@
 # 01 — Alcance y Requerimientos
 
-Este documento define los límites exactos de la versión 1 (v1) de **Gestor Salud**, junto con sus Requerimientos Funcionales (RF) y Requerimientos No Funcionales (RNF).
+Este documento define los límites exactos de la versión 1 (v1) de **Salvia**, junto con sus Requerimientos Funcionales (RF) y Requerimientos No Funcionales (RNF).
 
 ---
 

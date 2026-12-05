@@ -1,6 +1,6 @@
 # 06 — Estándares de Ingeniería y Flujo de Trabajo
 
-Este documento establece las prácticas obligatorias de desarrollo para **Gestor Salud**: metodologías (TDD y ODD), convenciones de código y declaración de variables, estrategia de ramas, formato de commits y plantilla de Pull Requests.
+Este documento establece las prácticas obligatorias de desarrollo para **Salvia**: metodologías (TDD y ODD), convenciones de código y declaración de variables, estrategia de ramas, formato de commits y plantilla de Pull Requests.
 
 ---
 

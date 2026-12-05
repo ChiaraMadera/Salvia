@@ -47,15 +47,16 @@ erDiagram
 
 ## 3. Contratos REST de la API
 
-Todas las rutas bajo `/api/*` requieren encabezado `Authorization: Bearer <token>`, excepto `/api/health` y `/api/auth/login`. Los errores siguen el estándar **RFC 7807 (`ProblemDetails`)**.
+Todas las rutas bajo `/api/*` requieren encabezado `Authorization: Bearer <token>`, excepto `/api/health`, `/api/auth/login`, `/api/auth/refresh` y `/api/auth/logout` (estas dos últimas se autentican mediante la cookie `HttpOnly` de refresh para operar incluso con `accessToken` expirado). Los errores siguen el estándar **RFC 7807 (`ProblemDetails`)**.
 
 ### 3.1 Salud y Autenticación
 | Método | Ruta | Descripción |
 | :--- | :--- | :--- |
 | `GET` | `/api/health` | Verifica estado de la API y conectividad con PostgreSQL. |
 | `POST` | `/api/auth/login` | Valida credenciales; devuelve `accessToken` y setea cookie `HttpOnly` de refresh. |
-| `POST` | `/api/auth/refresh` | Emite nuevo `accessToken` rotando el refresh token. |
-| `POST` | `/api/auth/logout` | Revoca el refresh token actual y limpia la cookie. |
+| `POST` | `/api/auth/refresh` | Emite nuevo `accessToken` rotando el refresh token vía cookie `HttpOnly`. |
+| `POST` | `/api/auth/logout` | Revoca el refresh token actual y limpia la cookie `HttpOnly`. |
+| `GET` | `/api/auth/me` | Devuelve los datos básicos del usuario autenticado (requiere Bearer válido). |
 
 ### 3.2 Ficha Médica Rápida
 | Método | Ruta | Descripción |

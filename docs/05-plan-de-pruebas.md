@@ -21,7 +21,7 @@ El enfoque prioriza pruebas de **integración reales contra PostgreSQL** en el b
 
 | ID | Módulo | Caso de prueba | Resultado esperado |
 | :--- | :--- | :--- | :--- |
-| **TC-01** | Auth | Acceder a `/api/studies` sin token o con token expirado | `401 Unauthorized` en formato `ProblemDetails`. |
+| **TC-01** | Auth | Acceder a una ruta protegida (`/api/auth/me` en Fase 0; `/api/studies` desde Fase 1) sin token o con token expirado | `401 Unauthorized` en formato `ProblemDetails`. |
 | **TC-02** | Auth | Login válido → refresh → logout → reintentar refresh con token revocado | Refresh tras logout rechazado con `401`. |
 | **TC-03** | Estudios | Solicitar `upload-url` con archivo `.exe` o tamaño > 25 MB | `400 Bad Request`; no se genera URL ni registro en DB. |
 | **TC-04** | Estudios | Crear estudio + adjuntar 2 PDFs + consultar detalle + pedir `download-url` | Ambos archivos persisten; `download-url` expira en ≤ 300 s. |
@@ -42,7 +42,7 @@ Cada fase debe cerrar con pruebas verdes, migraciones limpias y despliegue verif
 
 | Fase | Alcance | Criterio de salida (Definition of Done) |
 | :--- | :--- | :--- |
-| **Fase 0 — Fundación** | Estructura de repositorio (`backend/` + `frontend/`), solución .NET 8/9, EF Core + PostgreSQL, Auth completo, Dockerfile, cliente Vite + PWA base. | Login funcional local y deployado; `TC-01` y `TC-02` en verde; `/api/health` OK. |
+| **Fase 0 — Fundación** | Estructura de repositorio (`backend/` + `frontend/`), solución .NET 11, EF Core + PostgreSQL, Auth completo, Dockerfile, cliente Vite + PWA base. | Login funcional local y deployado; `TC-01` y `TC-02` en verde; `/api/health` OK. |
 | **Fase 1 — Dolor principal** | Ficha Médica Rápida (M1) + Estudios y Resultados con categorías y carga/lectura de PDFs vía R2 (M2). | Se pueden subir y abrir PDFs multipágina reales desde celular y PC; `TC-03` a `TC-05` en verde. |
 | **Fase 2 — Seguimiento diario** | Medicación con historial de dosis y tomas diarias (M3) + Registro Menstrual irregular (M6). | Cambio de dosis conserva historial, tomas diarias persisten y ciclo irregular calcula intervalos reales; `TC-06`, `TC-07`, `TC-11`, `TC-12` en verde. |
 | **Fase 3 — Contexto clínico** | Consultas Médicas (M4) + Mediciones de presión, peso y altura (M5) + Dashboard resumen unificado. | Última consulta, ficha rápida, tomas del día y evolución de signos vitales visibles en el inicio; `TC-08` a `TC-10` en verde; auditoría PWA móvil aprobada. |
