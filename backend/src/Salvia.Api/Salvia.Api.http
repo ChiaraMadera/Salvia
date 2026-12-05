@@ -1,0 +1,11 @@
+@Salvia.Api_HostAddress = http://localhost:5150
+
+GET {{Salvia.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Salvia.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
