@@ -1,9 +1,13 @@
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Security.Claims;
+using System.Text;
 using FluentAssertions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 using Salvia.Api.IntegrationTests.Infrastructure;
 
 namespace Salvia.Api.IntegrationTests.Auth;
@@ -36,6 +40,28 @@ public sealed class AuthEndpointsTests : IClassFixture<SalviaWebApplicationFacto
     {
         using HttpClient client = _factory.CreateClient();
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", "not-a-valid-jwt");
+
+        HttpResponseMessage response = await client.GetAsync("/api/auth/me");
+
+        response.StatusCode.Should().Be(HttpStatusCode.Unauthorized);
+        response.Content.Headers.ContentType?.MediaType.Should().Be("application/problem+json");
+    }
+
+    [Fact]
+    public async Task TC01_GetMe_WithExpiredToken_Returns401ProblemDetails()
+    {
+        SymmetricSecurityKey signingKey = new(Encoding.UTF8.GetBytes(SalviaWebApplicationFactory.JwtSecret));
+        JwtSecurityToken expiredJwt = new(
+            issuer: "salvia-api-test",
+            audience: "salvia-client-test",
+            claims: [new Claim(JwtRegisteredClaimNames.Sub, Guid.NewGuid().ToString())],
+            notBefore: DateTime.UtcNow.AddMinutes(-20),
+            expires: DateTime.UtcNow.AddMinutes(-5),
+            signingCredentials: new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256));
+        string expiredToken = new JwtSecurityTokenHandler().WriteToken(expiredJwt);
+
+        using HttpClient client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", expiredToken);
 
         HttpResponseMessage response = await client.GetAsync("/api/auth/me");
 

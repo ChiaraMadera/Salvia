@@ -37,8 +37,11 @@ public sealed class JwtTokenService : ITokenService
 
     public string GenerateAccessToken(User user)
     {
-        string secret = _configuration["Jwt:Secret"]
-            ?? throw new InvalidOperationException("Jwt:Secret is not configured.");
+        string? secret = _configuration["Jwt:Secret"];
+        if (string.IsNullOrWhiteSpace(secret) || Encoding.UTF8.GetByteCount(secret) < 32)
+        {
+            throw new InvalidOperationException("Jwt:Secret must be configured and at least 32 bytes long.");
+        }
         string issuer = _configuration["Jwt:Issuer"] ?? "salvia-api";
         string audience = _configuration["Jwt:Audience"] ?? "salvia-client";
         int accessMinutes = int.TryParse(_configuration["Jwt:AccessTokenMinutes"], out int parsedMinutes)
