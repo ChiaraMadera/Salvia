@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: salvia-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-salvia}
+      POSTGRES_USER: ${POSTGRES_USER:-salvia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-salvia_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - salvia_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-salvia} -d ${POSTGRES_DB:-salvia}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  salvia_pgdata:

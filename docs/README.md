@@ -1,8 +1,8 @@
-# Gestor Salud — Documentación Técnica y Funcional
+# Salvia — Documentación Técnica y Funcional
 
 Documentación base del sistema personal de gestión de historial médico orientado al seguimiento de **Hiperplasia Suprarrenal Congénita (HSC) perdedora de sal**. El objetivo es centralizar estudios, medicación, consultas médicas, signos vitales y registro menstrual irregular en una aplicación web instalable (PWA) de uso privado y costo operativo cero.
 
-> **Nombre de trabajo:** `gestor-salud` (pendiente de confirmar nombre comercial/personal definitivo).
+> **Nombre del proyecto:** `Salvia` (`salvia`).
 
 ## Mapa de documentación
 
@@ -23,7 +23,7 @@ Leer en orden para obtener contexto progresivo desde el problema hasta la verifi
 | :--- | :--- |
 | **Tipo de aplicación** | Web App responsive + PWA (uso en computadora y teléfono móvil). |
 | **Frontend** | React + TypeScript + Vite + Tailwind CSS + TanStack Query + Zod. |
-| **Backend** | ASP.NET Core (.NET 8/9) + Entity Framework Core + FluentValidation. |
+| **Backend** | ASP.NET Core (.NET 11) + Entity Framework Core + FluentValidation. |
 | **Base de datos** | PostgreSQL 16 (capa gratuita en Neon o Supabase DB). |
 | **Almacenamiento de archivos** | Cloudflare R2 (bucket privado, 10 GB gratuitos) vía URLs firmadas temporales. |
 | **Patrón arquitectónico** | Clean Architecture + Screaming Architecture en .NET; Feature-based (Container/Presentational) en React. |

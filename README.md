@@ -47,7 +47,7 @@ El backend sigue **Clean Architecture** (`Domain` ← `Application` ← `Infrast
 | Capa | Tecnologías | Hosting (Capa gratuita) |
 | :--- | :--- | :--- |
 | **Frontend (PWA)** | React, TypeScript (`strict`), Vite, Tailwind CSS, TanStack Query, Zod, `vite-plugin-pwa` | Cloudflare Pages / Vercel |
-| **Backend API** | ASP.NET Core (.NET 8/9), Entity Framework Core (Npgsql), FluentValidation | Render (Docker) |
+| **Backend API** | ASP.NET Core (.NET 11), Entity Framework Core (Npgsql), FluentValidation | Render (Docker) |
 | **Base de datos** | PostgreSQL 16 | Neon / Supabase DB |
 | **Archivos privados** | Cloudflare R2 (API S3, URLs firmadas temporales) | Cloudflare R2 (10 GB gratis) |
 | **Testing** | xUnit, FluentAssertions, Testcontainers, Vitest, React Testing Library | Local / CI |
@@ -61,7 +61,7 @@ salvia/
 ├── .github/                  # Plantilla de Pull Requests y workflows de CI
 ├── docs/                     # Especificaciones, ADRs, modelo de datos, pruebas y estándares
 ├── backend/
-│   ├── Salvia.sln
+│   ├── Salvia.slnx
 │   ├── src/
 │   │   ├── Salvia.Domain/          # Entidades, Value Objects e invariantes puras
 │   │   ├── Salvia.Application/     # Casos de uso, DTOs, validadores y puertos

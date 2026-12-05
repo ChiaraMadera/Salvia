@@ -1,0 +1,14 @@
+.git
+.github
+.env
+.env.*
+docs
+frontend
+odd
+docker-compose.yml
+README.md
+LICENSE
+**/bin
+**/obj
+**/*.user
+**/*.suo
