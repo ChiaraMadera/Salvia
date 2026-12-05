@@ -7,6 +7,10 @@ namespace Salvia.Api.IntegrationTests.Infrastructure;
 
 public sealed class SalviaWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
+    public const string SeedEmail = "owner@salvia.local";
+    public const string SeedPassword = "SalviaTestPassword123!";
+    public const string JwtSecret = "salvia-integration-test-super-secret-key-32bytes!";
+
     private readonly PostgreSqlContainer _postgresContainer = new PostgreSqlBuilder("postgres:16-alpine")
         .WithDatabase("salvia_test")
         .WithUsername("salvia")
@@ -23,6 +27,14 @@ public sealed class SalviaWebApplicationFactory : WebApplicationFactory<Program>
             Dictionary<string, string?> overrides = new()
             {
                 ["ConnectionStrings:DefaultConnection"] = ConnectionString,
+                ["Jwt:Secret"] = JwtSecret,
+                ["Jwt:Issuer"] = "salvia-api-test",
+                ["Jwt:Audience"] = "salvia-client-test",
+                ["Jwt:AccessTokenMinutes"] = "15",
+                ["Jwt:RefreshTokenDays"] = "30",
+                ["Cors:AllowedOrigin"] = "http://localhost:5173",
+                ["Seed:Email"] = SeedEmail,
+                ["Seed:Password"] = SeedPassword,
             };
             configBuilder.AddInMemoryCollection(overrides);
         });
