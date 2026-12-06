@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205215749_InitialAuth";
+    public override string LastMigrationId => "20261206003037_AddStudiesAndFiles";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -93,6 +93,212 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("users");
             });
 
+        modelBuilder.Entity("Salvia.Domain.Profile.MedicalProfile", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Diagnosis")
+                    .HasMaxLength(250)
+                    .HasColumnType("character varying(250)")
+                    .HasColumnName("diagnosis");
+
+                b.Property<string>("EmergencyNotes")
+                    .HasMaxLength(2000)
+                    .HasColumnType("character varying(2000)")
+                    .HasColumnName("emergency_notes");
+
+                b.Property<string>("InsuranceMemberId")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("insurance_member_id");
+
+                b.Property<string>("InsuranceName")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("insurance_name");
+
+                b.Property<string>("InsurancePhone")
+                    .HasMaxLength(80)
+                    .HasColumnType("character varying(80)")
+                    .HasColumnName("insurance_phone");
+
+                b.Property<string>("InsurancePlan")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("insurance_plan");
+
+                b.Property<string>("PrimaryDoctorContact")
+                    .HasMaxLength(250)
+                    .HasColumnType("character varying(250)")
+                    .HasColumnName("primary_doctor_contact");
+
+                b.Property<string>("PrimaryDoctorName")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("primary_doctor_name");
+
+                b.Property<string>("PrimaryDoctorSpecialty")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("primary_doctor_specialty");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("updated_at");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId")
+                    .IsUnique()
+                    .HasDatabaseName("ix_medical_profiles_user_id");
+
+                b.ToTable("medical_profiles");
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.Study", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<Guid?>("AppointmentId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("appointment_id");
+
+                b.Property<Guid>("CategoryId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("category_id");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_at");
+
+                b.Property<string>("Notes")
+                    .HasMaxLength(4000)
+                    .HasColumnType("character varying(4000)")
+                    .HasColumnName("notes");
+
+                b.Property<DateOnly>("StudyDate")
+                    .HasColumnType("date")
+                    .HasColumnName("study_date");
+
+                b.Property<string[]>("Tags")
+                    .IsRequired()
+                    .HasColumnType("text[]")
+                    .HasColumnName("tags");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(200)
+                    .HasColumnType("character varying(200)")
+                    .HasColumnName("title");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CategoryId")
+                    .HasDatabaseName("ix_studies_category_id");
+
+                b.HasIndex("UserId", "StudyDate")
+                    .IsDescending(false, true)
+                    .HasDatabaseName("ix_studies_user_id_study_date");
+
+                b.ToTable("studies");
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.StudyCategory", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("name");
+
+                b.Property<string>("Slug")
+                    .IsRequired()
+                    .HasMaxLength(120)
+                    .HasColumnType("character varying(120)")
+                    .HasColumnName("slug");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId", "Slug")
+                    .IsUnique()
+                    .HasDatabaseName("ix_study_categories_user_id_slug");
+
+                b.ToTable("study_categories");
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.StudyFile", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("ContentType")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("content_type");
+
+                b.Property<string>("FileName")
+                    .IsRequired()
+                    .HasMaxLength(255)
+                    .HasColumnType("character varying(255)")
+                    .HasColumnName("file_name");
+
+                b.Property<long>("SizeBytes")
+                    .HasColumnType("bigint")
+                    .HasColumnName("size_bytes");
+
+                b.Property<string>("StorageKey")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("storage_key");
+
+                b.Property<Guid>("StudyId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("study_id");
+
+                b.Property<DateTimeOffset>("UploadedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("uploaded_at");
+
+                b.HasKey("Id");
+
+                b.HasIndex("StorageKey")
+                    .IsUnique()
+                    .HasDatabaseName("ix_study_files_storage_key");
+
+                b.HasIndex("StudyId");
+
+                b.ToTable("study_files", t =>
+                    {
+                        t.HasCheckConstraint("ck_study_files_size_bytes", "size_bytes > 0 AND size_bytes <= 26214400");
+                    });
+            });
+
         modelBuilder.Entity("Salvia.Domain.Auth.RefreshToken", b =>
             {
                 b.HasOne("Salvia.Domain.Auth.User", null)
@@ -100,6 +306,53 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Profile.MedicalProfile", b =>
+            {
+                b.HasOne("Salvia.Domain.Auth.User", null)
+                    .WithOne()
+                    .HasForeignKey("Salvia.Domain.Profile.MedicalProfile", "UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.Study", b =>
+            {
+                b.HasOne("Salvia.Domain.Studies.StudyCategory", null)
+                    .WithMany()
+                    .HasForeignKey("CategoryId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("Salvia.Domain.Auth.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.StudyCategory", b =>
+            {
+                b.HasOne("Salvia.Domain.Auth.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.StudyFile", b =>
+            {
+                b.HasOne("Salvia.Domain.Studies.Study", null)
+                    .WithMany("Files")
+                    .HasForeignKey("StudyId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Studies.Study", b =>
+            {
+                b.Navigation("Files");
             });
 #pragma warning restore 612, 618
     }

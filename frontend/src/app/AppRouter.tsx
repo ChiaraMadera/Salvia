@@ -1,7 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router'
-import { useAuth } from '../features/auth/use-auth'
 import { LoginPage } from '../features/auth/LoginPage'
+import { useAuth } from '../features/auth/use-auth'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
+import { ProfilePage } from '../features/profile/ProfilePage'
+import { StudiesPage } from '../features/studies/StudiesPage'
+import { StudyDetailPage } from '../features/studies/StudyDetailPage'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, isLoading, isWakingServer } = useAuth()
@@ -36,6 +39,30 @@ export function AppRouter() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/studies"
+        element={
+          <ProtectedRoute>
+            <StudiesPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/studies/:id"
+        element={
+          <ProtectedRoute>
+            <StudyDetailPage />
           </ProtectedRoute>
         }
       />

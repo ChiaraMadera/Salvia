@@ -95,6 +95,8 @@ app.UseAuthorization();
 
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
+app.MapProfileEndpoints();
+app.MapStudiesEndpoints();
 
 string? connectionString = app.Configuration.GetConnectionString("DefaultConnection");
 if (!string.IsNullOrWhiteSpace(connectionString))
