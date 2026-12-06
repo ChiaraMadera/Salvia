@@ -58,6 +58,30 @@ public sealed class StudyServiceTests
         result.Error.Code.Should().Be("StudyFile.InvalidStorageKey");
     }
 
+    [Fact]
+    public async Task ConfirmFileUploadAsync_WithPathTraversalStorageKey_ReturnsValidationError()
+    {
+        Guid userId = Guid.NewGuid();
+        StudyCategory category = StudyCategory.Create(userId, "Análisis de sangre", "bloodwork").Value;
+        Study study = Study.Create(userId, category.Id, null, new DateOnly(2026, 12, 1), "Lab", null, null, FixedNow).Value;
+        StudyService service = new(
+            new FakeStudyRepo(study),
+            new FakeCategoryRepo(category),
+            new FakeStorage(),
+            new FakeUow(),
+            new FakeClock(FixedNow));
+
+        string traversalKey = $"studies/{userId:N}/{study.Id:N}/../../other-user/other-study/file.pdf";
+        Result<StudyFileResponse> result = await service.ConfirmFileUploadAsync(
+            userId,
+            study.Id,
+            new ConfirmStudyFileCommand(traversalKey, "lab.pdf", "application/pdf", 2048),
+            CancellationToken.None);
+
+        result.IsFailure.Should().BeTrue();
+        result.Error.Code.Should().Be("StudyFile.InvalidStorageKey");
+    }
+
     private sealed class FakeStudyRepo(params Study[] studies) : IStudyRepository
     {
         private readonly List<Study> _studies = [.. studies];

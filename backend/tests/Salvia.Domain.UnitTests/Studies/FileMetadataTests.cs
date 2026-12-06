@@ -46,4 +46,15 @@ public sealed class FileMetadataTests
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("FileMetadata.InvalidSize");
     }
+
+    [Theory]
+    [InlineData("report\r\nX-Injected: 1.pdf")]
+    [InlineData("bad\0name.pdf")]
+    public void Create_WithControlCharactersInName_ReturnsValidationFailure(string invalidName)
+    {
+        Result<FileMetadata> result = FileMetadata.Create(invalidName, "application/pdf", 1024);
+
+        result.IsFailure.Should().BeTrue();
+        result.Error.Code.Should().Be("FileMetadata.InvalidName");
+    }
 }

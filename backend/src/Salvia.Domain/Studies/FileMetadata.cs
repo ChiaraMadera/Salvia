@@ -28,11 +28,13 @@ public sealed record FileMetadata
     public static Result<FileMetadata> Create(string fileName, string contentType, long sizeBytes)
     {
         string trimmedName = (fileName ?? string.Empty).Trim();
-        if (string.IsNullOrWhiteSpace(trimmedName) || trimmedName.Length > 255)
+        if (string.IsNullOrWhiteSpace(trimmedName)
+            || trimmedName.Length > 255
+            || trimmedName.Any(char.IsControl))
         {
             return Result.Failure<FileMetadata>(DomainError.Validation(
                 "FileMetadata.InvalidName",
-                "A valid file name (1-255 characters) is required."));
+                "A valid file name (1-255 printable characters) is required."));
         }
 
         string safeName = Path.GetFileName(trimmedName);

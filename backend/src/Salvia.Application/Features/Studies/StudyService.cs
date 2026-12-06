@@ -197,17 +197,17 @@ public sealed class StudyService : IStudyService
             return Result.Failure<StudyFileResponse>(StudyErrors.StudyNotFound);
         }
 
-        string expectedPrefix = BuildStudyKeyPrefix(userId, studyId);
-        if (string.IsNullOrWhiteSpace(command.StorageKey)
-            || !command.StorageKey.StartsWith(expectedPrefix, StringComparison.Ordinal))
-        {
-            return Result.Failure<StudyFileResponse>(StudyErrors.InvalidStorageKey);
-        }
-
         Result<FileMetadata> metadata = FileMetadata.Create(command.FileName, command.ContentType, command.SizeBytes);
         if (metadata.IsFailure)
         {
             return Result.Failure<StudyFileResponse>(metadata.Error);
+        }
+
+        string expectedPrefix = BuildStudyKeyPrefix(userId, studyId);
+        string expectedExtension = Path.GetExtension(metadata.Value.FileName).ToLowerInvariant();
+        if (!IsValidStudyStorageKey(command.StorageKey, expectedPrefix, expectedExtension))
+        {
+            return Result.Failure<StudyFileResponse>(StudyErrors.InvalidStorageKey);
         }
 
         Result<StudyFile> fileResult = StudyFile.Create(study.Id, command.StorageKey, metadata.Value, _clock.UtcNow);
@@ -272,6 +272,28 @@ public sealed class StudyService : IStudyService
 
     private static string BuildStudyKeyPrefix(Guid userId, Guid studyId) =>
         $"studies/{userId:N}/{studyId:N}/";
+
+    private static bool IsValidStudyStorageKey(string? storageKey, string expectedPrefix, string expectedExtension)
+    {
+        if (string.IsNullOrWhiteSpace(storageKey)
+            || !storageKey.StartsWith(expectedPrefix, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        string suffix = storageKey[expectedPrefix.Length..];
+        if (suffix.Contains('/')
+            || suffix.Contains('\\')
+            || suffix.Contains("..", StringComparison.Ordinal)
+            || suffix.Any(char.IsWhiteSpace)
+            || !suffix.EndsWith(expectedExtension, StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        string guidPart = suffix[..^expectedExtension.Length];
+        return guidPart.Length == 32 && Guid.TryParseExact(guidPart, "N", out _);
+    }
 
     private static StudyDetailResponse ToDetail(Study study) =>
         new(

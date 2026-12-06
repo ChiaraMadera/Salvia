@@ -1,3 +1,4 @@
+using System.Text;
 using Amazon.Runtime;
 using Amazon.S3;
 using Amazon.S3.Model;
@@ -33,6 +34,7 @@ public sealed class CloudflareR2StorageService : IFileStorageService
                 ContentType = contentType,
                 Expires = DateTime.UtcNow.AddSeconds(PresignedUrlTtlSeconds),
             };
+            request.Headers.ContentLength = sizeBytes;
 
             string url = await client.GetPreSignedURLAsync(request);
             return new PresignedUrlResult(url, PresignedUrlTtlSeconds);
@@ -48,7 +50,6 @@ public sealed class CloudflareR2StorageService : IFileStorageService
         (AmazonS3Client client, string bucketName) = CreateClient();
         using (client)
         {
-            string safeFileName = fileName.Replace("\"", string.Empty, StringComparison.Ordinal);
             GetPreSignedUrlRequest request = new()
             {
                 BucketName = bucketName,
@@ -57,7 +58,7 @@ public sealed class CloudflareR2StorageService : IFileStorageService
                 Expires = DateTime.UtcNow.AddSeconds(PresignedUrlTtlSeconds),
                 ResponseHeaderOverrides = new ResponseHeaderOverrides
                 {
-                    ContentDisposition = $"inline; filename=\"{safeFileName}\"",
+                    ContentDisposition = BuildSafeContentDisposition(fileName),
                     ContentType = contentType,
                 },
             };
@@ -78,6 +79,24 @@ public sealed class CloudflareR2StorageService : IFileStorageService
                 Key = storageKey,
             }, ct);
         }
+    }
+
+    private static string BuildSafeContentDisposition(string fileName)
+    {
+        StringBuilder asciiFallback = new(fileName.Length);
+        foreach (char c in fileName)
+        {
+            if (char.IsControl(c) || c is '"' or '\\' or ';')
+            {
+                continue;
+            }
+
+            asciiFallback.Append(c <= 127 ? c : '_');
+        }
+
+        string safeAscii = asciiFallback.Length > 0 ? asciiFallback.ToString() : "study-file";
+        string utf8Encoded = Uri.EscapeDataString(fileName);
+        return $"inline; filename=\"{safeAscii}\"; filename*=UTF-8''{utf8Encoded}";
     }
 
     private (AmazonS3Client Client, string BucketName) CreateClient()
