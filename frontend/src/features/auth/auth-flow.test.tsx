@@ -15,6 +15,21 @@ const server = setupServer(
       { status: 401 },
     )
   }),
+  http.get(`${API_BASE}/api/profile`, () =>
+    HttpResponse.json({
+      insuranceName: null,
+      insurancePlan: null,
+      insuranceMemberId: null,
+      insurancePhone: null,
+      primaryDoctorName: null,
+      primaryDoctorSpecialty: null,
+      primaryDoctorContact: null,
+      diagnosis: null,
+      emergencyNotes: null,
+      updatedAt: null,
+    }),
+  ),
+  http.get(`${API_BASE}/api/studies`, () => HttpResponse.json([])),
 )
 
 beforeAll(() => server.listen())
