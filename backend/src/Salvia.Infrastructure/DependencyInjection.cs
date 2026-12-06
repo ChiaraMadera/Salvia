@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Salvia.Application.Abstractions;
 using Salvia.Application.Features.Auth;
+using Salvia.Application.Features.Profile;
 using Salvia.Infrastructure.Persistence;
 using Salvia.Infrastructure.Persistence.Repositories;
 using Salvia.Infrastructure.Security;
@@ -27,6 +28,7 @@ public static class DependencyInjection
             serviceProvider.GetRequiredService<AppDbContext>());
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+        services.AddScoped<IMedicalProfileRepository, MedicalProfileRepository>();
 
         services.AddSingleton<IClock, SystemClock>();
         services.AddSingleton<IPasswordHasher, Argon2PasswordHasher>();
@@ -34,6 +36,8 @@ public static class DependencyInjection
 
         services.AddScoped<IValidator<LoginCommand>, LoginCommandValidator>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IValidator<UpsertMedicalProfileCommand>, UpsertMedicalProfileCommandValidator>();
+        services.AddScoped<IMedicalProfileService, MedicalProfileService>();
         services.AddScoped<DatabaseSeeder>();
 
         services.AddSingleton<IDatabaseHealthChecker>(serviceProvider =>

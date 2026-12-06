@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205215749_InitialAuth";
+    public override string LastMigrationId => "20261206002325_AddMedicalProfile";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -93,11 +93,89 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("users");
             });
 
+        modelBuilder.Entity("Salvia.Domain.Profile.MedicalProfile", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<string>("Diagnosis")
+                    .HasMaxLength(250)
+                    .HasColumnType("character varying(250)")
+                    .HasColumnName("diagnosis");
+
+                b.Property<string>("EmergencyNotes")
+                    .HasMaxLength(2000)
+                    .HasColumnType("character varying(2000)")
+                    .HasColumnName("emergency_notes");
+
+                b.Property<string>("InsuranceMemberId")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("insurance_member_id");
+
+                b.Property<string>("InsuranceName")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("insurance_name");
+
+                b.Property<string>("InsurancePhone")
+                    .HasMaxLength(80)
+                    .HasColumnType("character varying(80)")
+                    .HasColumnName("insurance_phone");
+
+                b.Property<string>("InsurancePlan")
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)")
+                    .HasColumnName("insurance_plan");
+
+                b.Property<string>("PrimaryDoctorContact")
+                    .HasMaxLength(250)
+                    .HasColumnType("character varying(250)")
+                    .HasColumnName("primary_doctor_contact");
+
+                b.Property<string>("PrimaryDoctorName")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("primary_doctor_name");
+
+                b.Property<string>("PrimaryDoctorSpecialty")
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)")
+                    .HasColumnName("primary_doctor_specialty");
+
+                b.Property<DateTimeOffset>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("updated_at");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_id");
+
+                b.HasKey("Id");
+
+                b.HasIndex("UserId")
+                    .IsUnique()
+                    .HasDatabaseName("ix_medical_profiles_user_id");
+
+                b.ToTable("medical_profiles");
+            });
+
         modelBuilder.Entity("Salvia.Domain.Auth.RefreshToken", b =>
             {
                 b.HasOne("Salvia.Domain.Auth.User", null)
                     .WithMany()
                     .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Salvia.Domain.Profile.MedicalProfile", b =>
+            {
+                b.HasOne("Salvia.Domain.Auth.User", null)
+                    .WithOne()
+                    .HasForeignKey("Salvia.Domain.Profile.MedicalProfile", "UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
             });
